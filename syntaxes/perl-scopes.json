@@ -197,6 +197,16 @@
           ]
         },
         {
+          "name": "meta.multisub.perl",
+          "begin": "(?<=use)\\s+(?:Syntax::Keyword::MultiSub)(?=[\\s;])",
+          "end": "(?!)",
+          "patterns": [
+            {
+              "include": "#source"
+            }
+          ]
+        },
+        {
           "name": "meta.dancer.perl",
           "begin": "(?<=use)\\s+(?:Dancer2?)(?=[\\s;])",
           "end": "(?!)",

@@ -376,6 +376,13 @@
 				],
 				"scopeName": "source.perl.package.dancer",
 				"path": "./syntaxes/dancer.json"
+			},
+			{
+				"injectTo": [
+					"source.perl"
+				],
+				"scopeName": "source.perl.package.multisub",
+				"path": "./syntaxes/multisub.json"
 			}
 		]
 	},

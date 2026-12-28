@@ -5,7 +5,12 @@
     ],
     "name": "dios",
     "scopeName": "source.perl.package.dios",
-    "patterns": [],
+    "injectionSelector": "R:meta.dios.perl -comment -string -text",
+    "patterns": [
+        {
+            "include": "#dios"
+        }
+    ],
     "repository": {
         "dios": {
             "patterns": [

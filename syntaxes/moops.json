@@ -5,7 +5,12 @@
     ],
     "name": "moops",
     "scopeName": "source.perl.package.moops",
-    "patterns": [],
+    "injectionSelector": "R:meta.moops.perl -comment -string -text",
+    "patterns": [
+        {
+            "include": "#moops"
+        }
+    ],
     "repository": {
         "moops": {
             "patterns": [

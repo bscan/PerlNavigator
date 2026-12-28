@@ -2,7 +2,12 @@
     "$schema": "https://raw.githubusercontent.com/martinring/tmlanguage/master/tmlanguage.json",
     "name": "match",
     "scopeName": "source.perl.package.match",
-    "patterns": [],
+    "injectionSelector": "R:meta.match.perl -comment -string -text",
+    "patterns": [
+        {
+            "include": "#match"
+        }
+    ],
     "repository": {
         "match": {
             "patterns": [

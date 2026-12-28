@@ -5,7 +5,12 @@
     ],
     "name": "mars",
     "scopeName": "source.perl.package.mars",
-    "patterns": [],
+    "injectionSelector": "R:meta.mars.perl -comment -string -text",
+    "patterns": [
+        {
+            "include": "#mars"
+        }
+    ],
     "repository": {
         "mars": {
             "patterns": [

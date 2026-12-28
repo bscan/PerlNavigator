@@ -2,7 +2,12 @@
     "$schema": "https://raw.githubusercontent.com/martinring/tmlanguage/master/tmlanguage.json",
     "name": "isa",
     "scopeName": "source.perl.package.isa",
-    "patterns": [],
+    "injectionSelector": "R:meta.isa.perl -comment -string -text",
+    "patterns": [
+        {
+            "include": "#isa"
+        }
+    ],
     "repository": {
         "isa": {
             "patterns": [

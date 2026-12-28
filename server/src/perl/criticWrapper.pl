@@ -115,8 +115,10 @@ sub AsciiReplacementChar {
 sub resolve_profile {
     my $profile = shift;
 
+    # Perl::Critic reports an error if a user specified profile is not readable. Don't silently use a different one.
+    return $profile if $profile;
+
     my @possible_rc = (
-        $profile,
         $ENV{'PERLCRITIC'},
         File::Spec->catfile( Cwd::getcwd(), '.perlcriticrc' ),
         File::Spec->catfile( find_home_dir(), '.perlcriticrc' ),
@@ -124,13 +126,10 @@ sub resolve_profile {
     );
 
     foreach my $rc (@possible_rc) {
-        # It is not necessary and indeed would be a TOCTOU to die because of a file test here.
-        # Perl::Critic::UserProfile will die if it cant't parse via Config::Tiny.
         return $rc if $rc && -f $rc;
     }
 
-    # If nothing above exists, go with the default behavior.
-    return;
+    die("Can't find Navigator's default profile ?!");
 }
 
 sub find_home_dir {

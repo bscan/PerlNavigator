@@ -103,7 +103,6 @@ Sublime Text requires the following minimum settings under LSP settings (modify 
         "settings": {
             // "perlnavigator.perltidyProfile": "~/.perltidyrc",
             // "perlnavigator.perlcriticProfile": "~/.perlcriticrc",
-    # In which case you probably deserve the default behavior of Perl::Critic.
             // "perlnavigator.perlcriticMessageFormat": "%m - %e",
             // "perlnavigator.perlEnvAdd": false, // default: true
             // "perlnavigator.perlEnv": {

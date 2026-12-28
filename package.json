@@ -255,6 +255,13 @@
 				"injectTo": [
 					"source.perl"
 				],
+				"scopeName": "source.perl.package.moose.keys",
+				"path": "./syntaxes/moose-keys.json"
+			},
+			{
+				"injectTo": [
+					"source.perl"
+				],
 				"scopeName": "source.perl.package.dataclass",
 				"path": "./syntaxes/dataclass.json"
 			},
@@ -299,6 +306,20 @@
 				],
 				"scopeName": "source.perl.package.trycatch",
 				"path": "./syntaxes/trycatch.json"
+			},
+			{
+				"injectTo": [
+					"source.perl"
+				],
+				"scopeName": "source.perl.package.v536",
+				"path": "./syntaxes/v536.json"
+			},
+			{
+				"injectTo": [
+					"source.perl"
+				],
+				"scopeName": "source.perl.package.v510",
+				"path": "./syntaxes/v510.json"
 			},
 			{
 				"injectTo": [

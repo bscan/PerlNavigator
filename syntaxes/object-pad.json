@@ -5,7 +5,12 @@
     ],
     "name": "objectpad",
     "scopeName": "source.perl.package.objectpad",
-    "patterns": [],
+    "injectionSelector": "R:meta.objectpad.perl -comment -string -text",
+    "patterns": [
+        {
+            "include": "#objectpad"
+        }
+    ],
     "repository": {
         "objectpad": {
             "patterns": [

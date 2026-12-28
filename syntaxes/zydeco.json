@@ -5,7 +5,12 @@
     ],
     "name": "zydeco",
     "scopeName": "source.perl.package.zydeco",
-    "patterns": [],
+    "injectionSelector": "R:meta.zydeco.perl -comment -string -text",
+    "patterns": [
+        {
+            "include": "#zydeco"
+        }
+    ],
     "repository": {
         "zydeco": {
             "patterns": [

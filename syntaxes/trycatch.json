@@ -5,7 +5,12 @@
     ],
     "name": "trycatch",
     "scopeName": "source.perl.package.trycatch",
-    "patterns": [],
+    "injectionSelector": "R:meta.trycatch.perl -comment -string -text",
+    "patterns": [
+        {
+            "include": "#trycatch"
+        }
+    ],
     "repository": {
         "trycatch": {
             "patterns": [

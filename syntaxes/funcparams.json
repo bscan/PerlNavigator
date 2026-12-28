@@ -5,7 +5,12 @@
     ],
     "name": "funcparams",
     "scopeName": "source.perl.package.funcparams",
-    "patterns": [],
+    "injectionSelector": "R:meta.funcparams.perl -comment -string -text",
+    "patterns": [
+        {
+            "include": "#funcparams"
+        }
+    ],
     "repository": {
         "funcparams": {
             "patterns": [

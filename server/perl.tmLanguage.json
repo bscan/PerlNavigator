@@ -35,6 +35,7 @@
 		{
 			"applyEndPatternLast": 1,
 			"begin": "\\b(?=qr\\s*(?!=>)[^\\s\\w])",
+			"contentName": "meta.interpolated.perl",
 			"comment": "string.regexp.compile.perl",
 			"end": "((([egimosxradlupcn]*)))(?=(\\s+\\S|\\s*[;\\,\\#\\{\\}\\)]|\\s*$))",
 			"endCaptures": {
@@ -138,6 +139,7 @@
 				},
 				{
 					"begin": "(qr)\\s*\\(",
+					"contentName": "meta.interpolated.perl",
 					"beginCaptures": {
 						"0": {
 							"name": "string.regexp.compile"
@@ -225,6 +227,7 @@
 		{
 			"applyEndPatternLast": 1,
 			"begin": "(?<!\\{|\\+|\\-|\\->)\\b(?=m\\s*[^\\sa-zA-Z0-9])",
+			"contentName": "meta.interpolated.perl",
 			"comment": "string.regexp.find-m.perl",
 			"end": "((([egimosxradlupcn]*)))(?=(\\s+\\S|\\s*[;\\,\\#\\{\\}\\)]|\\s*$))",
 			"endCaptures": {
@@ -375,6 +378,7 @@
 				},
 				{
 					"begin": "\\G(?<!\\{|\\+|\\-|\\->)(m)(?!_)\\s*([^\\sa-zA-Z0-9'\\{\\[\\(\\<])",
+					"contentName": "meta.interpolated.perl",
 					"captures": {
 						"0": {
 							"name": "string.regexp.find-m.other.perl"
@@ -438,6 +442,7 @@
 		{
 			"applyEndPatternLast": 1,
 			"begin": "\\b(?=(?<!\\&|\\->)(s)(\\s+\\S|\\s*[;\\,\\{\\}\\(\\)\\[<]|$))",
+			"contentName": "meta.interpolated.perl",
 			"comment": "string.regexp.replace.perl",
 			"end": "(?<=[^\\s\\w\\[({<;])((([egimosxradlupcn]*)))(?=(\\s+\\S|\\s*[;\\,\\{\\}\\)\\]>]|\\s*$))",
 			"endCaptures": {
@@ -662,6 +667,7 @@
 		},
 		{
 			"begin": "(?<!\\->)\\b(?=s([^\\sa-zA-Z0-9\\[({<]).*\\1([egimosxradlupcn]*)([\\}\\)\\;\\,\\.]|\\s+))",
+			"contentName": "meta.interpolated.perl",
 			"comment": "string.regexp.replaceXXX",
 			"end": "((([egimosxradlupcn]*)))(?=([\\}\\)\\;\\,\\.]|\\s+|\\s*$))",
 			"endCaptures": {
@@ -678,6 +684,7 @@
 			"patterns": [
 				{
 					"begin": "(?<!\\->)(s\\s*)([^\\sa-zA-Z0-9\\[({<])",
+					"contentName": "meta.interpolated.perl",
 					"captures": {
 						"0": {
 							"name": "string.regexp.replaceXXX.start.perl"
@@ -723,6 +730,7 @@
 				},
 				{
 					"begin": "([^\\sa-zA-Z0-9\\[({<])",
+					"contentName": "meta.interpolated.perl",
 					"captures": {
 						"0": {
 							"name": "string.regexp.replaceXXX.end.perl"
@@ -746,6 +754,7 @@
 		},
 		{
 			"begin": "\\b(?=(?<!\\\\|\\->)s\\s*([^\\s\\w\\[({<>]))",
+			"contentName": "meta.interpolated.perl",
 			"comment": "string.regexp.replace.extended",
 			"end": "((([egimosradlupc]*x[egimosradlupcx]*)))\\b",
 			"endCaptures": {
@@ -816,6 +825,7 @@
 		{
 			"comment": "Finds bare // regex while avoiding //= operator. Following a newline, an empty // is assumed to be the defined-or operator.",
 			"begin": "(?<=\\(|=|!|\\{|~|&|\\||\\bif|\\bunless|\\band|\\bor|\\bsplit|\\bgrep)\\s*((\\/))(?!\\/=)|(?<=^)\\s*((\\/))(?!\\/)",
+			"contentName": "meta.interpolated.perl",
 			"beginCaptures": {
 				"1": {
 					"name": "string.regexp.find.perl"
@@ -1010,6 +1020,7 @@
 		},
 		{
 			"begin": "\\bqq\\s*([^\\(\\{\\[\\<\\w\\s])",
+			"contentName": "meta.interpolated.perl",
 			"beginCaptures": {
 				"0": {
 					"name": "string.quoted.qq.begin.perl"
@@ -1036,6 +1047,7 @@
 		},
 		{
 			"begin": "\\bqx\\s*([^'\\(\\{\\[\\<\\w\\s])",
+			"contentName": "meta.interpolated.perl",
 			"beginCaptures": {
 				"0": {
 					"name": "string.quoted.qx.begin.perl"
@@ -1082,6 +1094,7 @@
 		},
 		{
 			"begin": "\"",
+			"contentName": "meta.interpolated.perl",
 			"beginCaptures": {
 				"0": {
 					"name": "string.quoted.double.perl"
@@ -1167,6 +1180,7 @@
 		},
 		{
 			"begin": "(?<!->)\\bqq\\s*\\(",
+			"contentName": "meta.interpolated.perl",
 			"beginCaptures": {
 				"0": {
 					"name": "string.interpolated.qq.perl"
@@ -2904,6 +2918,7 @@
 		"nested_parens_interpolated_regex": {
 			"comment": "Same as nested_parens_interpolated, but character classes set to display as regex",
 			"begin": "(\\()",
+			"contentName": "meta.interpolated.perl",
 			"beginCaptures": {
 				"1": {
 					"name": "string.regexp.format.nested_parens.perl"
@@ -2965,6 +2980,7 @@
 		"nested_parens_interpolated_string": {
 			"comment": "Same as nested_parens_interpolated, but character classes set to display as string",
 			"begin": "(\\()",
+			"contentName": "meta.interpolated.perl",
 			"beginCaptures": {
 				"1": {
 					"name": "string.quoted.format.nested_parens.perl"

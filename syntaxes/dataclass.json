@@ -2,7 +2,18 @@
     "$schema": "https://raw.githubusercontent.com/martinring/tmlanguage/master/tmlanguage.json",
     "name": "dataclass",
     "scopeName": "source.perl.package.dataclass",
-    "patterns": [],
+    "injectionSelector": "R:meta.dataclass.perl -comment -string -text",
+    "patterns": [
+        {
+            "include": "#dataclass"
+        },
+        {
+            "include": "#letblocks"
+        },
+        {
+            "include": "#defblocks"
+        }
+    ],
     "repository": {
         "dataclass": {
             "patterns": [

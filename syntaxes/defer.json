@@ -2,7 +2,12 @@
     "$schema": "https://raw.githubusercontent.com/martinring/tmlanguage/master/tmlanguage.json",
     "name": "defer",
     "scopeName": "source.perl.package.defer",
-    "patterns": [],
+    "injectionSelector": "R:meta.defer.perl -comment -string -text",
+    "patterns": [
+        {
+            "include": "#defer"
+        }
+    ],
     "repository": {
         "defer": {
             "patterns": [

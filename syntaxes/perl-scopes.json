@@ -4,7 +4,7 @@
     "To modify the grammar, simply update the JSON run the extension. This file detects scope (e.g. is Moo active) and the individual files define the syntax of the scope"
   ],
   "scopeName": "source.perl.frameworks",
-  "injectionSelector": "L:source.perl -comment -string -text",
+  "injectionSelector": "L:source.perl -comment -string -text -meta.interpolated",
   "patterns": [
     {
       "include": "#scope_defs"
@@ -29,9 +29,6 @@
           "end": "(\\b)(?=^\\s*package\\s*[\\w:]+\\s*;)",
           "patterns": [
             {
-              "include": "source.perl.package.moose#moose"
-            },
-            {
               "include": "#source"
             }
           ]
@@ -40,10 +37,8 @@
           "comment": "This matches feature bundle 5.10 to 5.35",
           "name": "meta.v510.perl",
           "begin": "(?<=use)\\s+(?=(?:v?5\\.0?(?:[1-2][0-9]|3[0-5])(?:\\.\\d+)?|feature\\s+[\"']:5\\.(?:[1-2][0-9]|3[0-5])[\"'])[\\s;])",
+          "end": "(?!)",
           "patterns": [
-            {
-              "include": "source.perl.package.state#state"
-            },
             {
               "include": "#source"
             }
@@ -53,13 +48,8 @@
           "comment": "This matches from 5.36 and up",
           "name": "meta.v536.perl",
           "begin": "(?<=use)\\s+(?=(?:v?5\\.0?(?:3[6-9]|4[0-9])(?:\\.\\d+)?|feature\\s+[\"']:5\\.(?:3[6-9]|4[0-9])[\"'])[\\s;])",
+          "end": "(?!)",
           "patterns": [
-            {
-              "include": "source.perl.package.state#state"
-            },
-            {
-              "include": "source.perl.package.isa#isa"
-            },
             {
               "include": "#source"
             }
@@ -69,10 +59,8 @@
           "comment": "TODO: Currently, these regexes do not allow for multiple features in 'feature qw(class try)' since the first one consumes it.",
           "name": "meta.objectpad.perl",
           "begin": "(?<=use)\\s+(?=(?:Object::Pad|feature\\s.*class.*|experimental\\s.*class.*|Feature::Compat::Class)[\\s;])",
+          "end": "(?!)",
           "patterns": [
-            {
-              "include": "source.perl.package.objectpad#objectpad"
-            },
             {
               "include": "#source"
             }
@@ -81,16 +69,8 @@
         {
             "name": "meta.dataclass.perl",
             "begin": "(?<=use)\\s+(?:Data::Class)(?=[\\s;])",
+            "end": "(?!)",
             "patterns": [
-              {
-                "include": "source.perl.package.dataclass#dataclass"
-              },
-              {
-                "include": "source.perl.package.dataclass#letblocks"
-              },
-              {
-                "include": "source.perl.package.dataclass#defblocks"
-              },
               {
                 "include": "#source"
               }
@@ -102,9 +82,6 @@
           "end": "(\\b)(?=^\\s*package\\s*[\\w:]+\\s*;)",
           "patterns": [
             {
-              "include": "source.perl.package.moops#moops"
-            },
-            {
               "include": "#source"
             }
           ]
@@ -112,10 +89,8 @@
         {
           "name": "meta.zydeco.perl",
           "begin": "(?<=use)\\s+(?:Zydeco)(?=[\\s;])",
+          "end": "(?!)",
           "patterns": [
-            {
-              "include": "source.perl.package.zydeco#zydeco"
-            },
             {
               "include": "#source"
             }
@@ -127,9 +102,6 @@
           "end": "(\\b)(?=^\\s*package\\s*[\\w:]+\\s*;)",
           "patterns": [
             {
-              "include": "source.perl.package.mars#mars"
-            },
-            {
               "include": "#source"
             }
           ]
@@ -137,10 +109,8 @@
         {
           "name": "meta.async.perl",
           "begin": "(?<=use)\\s+(?=(?:\\w+::AsyncAwait|Mojo::Base.*-async_await.*)[\\s;])",
+          "end": "(?!)",
           "patterns": [
-            {
-              "include": "source.perl.package.async#async"
-            },
             {
               "include": "#source"
             }
@@ -149,10 +119,8 @@
         {
           "name": "meta.trycatch.perl",
           "begin": "(?<=use)\\s+(?=(?:Syntax::Keyword::Try|Feature::Compat::Try|Syntax::Feature::Try|Try::Tiny|TryCatch|Try|feature\\s.*try.*|experimental\\s.*try.*)[\\s;])",
+          "end": "(?!)",
           "patterns": [
-            {
-              "include": "source.perl.package.trycatch#trycatch"
-            },
             {
               "include": "#source"
             }
@@ -161,10 +129,8 @@
         {
           "name": "meta.defer.perl",
           "begin": "(?<=use)\\s+(?=(?:feature\\s.*\\bdefer\\b.*|Syntax::Keyword::Defer)[\\s;])",
+          "end": "(?!)",
           "patterns": [
-            {
-              "include": "source.perl.package.defer#defer"
-            },
             {
               "include": "#source"
             }
@@ -173,10 +139,8 @@
         {
           "name": "meta.dynamically.perl",
           "begin": "(?<=use)\\s+(?=Syntax::Keyword::Dynamically[\\s;])",
+          "end": "(?!)",
           "patterns": [
-            {
-              "include": "source.perl.package.dynamically#dynamically"
-            },
             {
               "include": "#source"
             }
@@ -185,10 +149,8 @@
         {
           "name": "meta.isa.perl",
           "begin": "(?<=use)\\s+(?=(?:feature\\s.*\\bisa\\b.*)[\\s;])",
+          "end": "(?!)",
           "patterns": [
-            {
-              "include": "source.perl.package.isa#isa"
-            },
             {
               "include": "#source"
             }
@@ -197,10 +159,8 @@
         {
           "name": "meta.state.perl",
           "begin": "(?<=use)\\s+(?=(?:feature\\s.*\\bstate\\b.*)[\\s;])",
+          "end": "(?!)",
           "patterns": [
-            {
-              "include": "source.perl.package.state#state"
-            },
             {
               "include": "#source"
             }
@@ -209,10 +169,8 @@
         {
           "name": "meta.match.perl",
           "begin": "(?<=use)\\s+(?=(?:Syntax::Keyword::Match)[\\s;])",
+          "end": "(?!)",
           "patterns": [
-            {
-              "include": "source.perl.package.match#match"
-            },
             {
               "include": "#source"
             }
@@ -221,10 +179,8 @@
         {
           "name": "meta.funcparams.perl",
           "begin": "(?<=use)\\s+(?:Function::Parameters)(?=[\\s;])",
+          "end": "(?!)",
           "patterns": [
-            {
-              "include": "source.perl.package.funcparams#funcparams"
-            },
             {
               "include": "#source"
             }
@@ -233,10 +189,8 @@
         {
           "name": "meta.dios.perl",
           "begin": "(?<=use)\\s+(?:Dios)(?=[\\s;])",
+          "end": "(?!)",
           "patterns": [
-            {
-              "include": "source.perl.package.dios#dios"
-            },
             {
               "include": "#source"
             }
@@ -245,10 +199,8 @@
         {
           "name": "meta.dancer.perl",
           "begin": "(?<=use)\\s+(?:Dancer2?)(?=[\\s;])",
+          "end": "(?!)",
           "patterns": [
-            {
-              "include": "source.perl.package.dancer#dancer"
-            },
             {
               "include": "#source"
             }

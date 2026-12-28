@@ -5,7 +5,12 @@
     ],
     "name": "async",
     "scopeName": "source.perl.package.async",
-    "patterns": [],
+    "injectionSelector": "R:meta.async.perl -comment -string -text",
+    "patterns": [
+        {
+            "include": "#async"
+        }
+    ],
     "repository": {
         "async": {
             "patterns": [

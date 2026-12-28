@@ -1,0 +1,14 @@
+{
+  "$schema": "https://raw.githubusercontent.com/martinring/tmlanguage/master/tmlanguage.json",
+  "information_for_contributors": [
+    "Highlights Moose attribute options (is =>, default =>, etc). These need L: priority because the base grammar also matches 'word =>' and wins ties against R: injections"
+  ],
+  "name": "Moose keys",
+  "scopeName": "source.perl.package.moose.keys",
+  "injectionSelector": "L:meta.moose.perl -comment -string -text -meta.interpolated",
+  "patterns": [
+    {
+      "include": "source.perl.package.moose#keys"
+    }
+  ]
+}

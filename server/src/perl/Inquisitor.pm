@@ -4,7 +4,6 @@ package Inquisitor;
 use strict;
 use attributes;
 no warnings; 
-use File::Spec;
 
 my @preloaded; # Check what's loaded before we pollute the namespace
 
@@ -196,8 +195,24 @@ sub print_tag {
     #TODO: strip tabs and newlines from all of these? especially value
     return if $value =~ /[\0-\x1F]/;
     $file = '' if $file =~ /^\(eval/;
+    $file = absolute_path($file) if $file ne '';
     $line = 0 if ($line ne '' and $line < 0); 
     print "$symbol\t$type\t$typeDetails\t$file\t$pack\t$line\t$value\n";
+}
+
+sub absolute_path {
+    # Relative @INC entries (e.g. use lib 'lib') produce relative paths, but the server needs absolute ones.
+    my $file = shift;
+
+    # We run inside the user's process, so their code may have replaced Cwd or File::Spec functions.
+    # A failure here should only cost us this path, not every remaining tag.
+    local ($@, $!);
+    local $SIG{__DIE__};
+    my $absolute = eval {
+        # The -f check skips things that aren't really paths, such as the C filenames reported for XS subs.
+        (!File::Spec->file_name_is_absolute($file) and -f $file) ? File::Spec->rel2abs($file) : $file;
+    };
+    return (defined($absolute) and $absolute ne '') ? $absolute : $file;
 }
 
 sub run_pltags {
@@ -365,7 +380,7 @@ sub dump_loaded_mods {
     foreach my $key_to_print (@$filtered_modules) {
         my $path = $displays->{$key_to_print};
         next if !$path; # If we don't have a path, the modHunter module would be better
-        print_tag("$key_to_print", "m", "", File::Spec->rel2abs($path), $key_to_print, 0, "");
+        print_tag("$key_to_print", "m", "", $path, $key_to_print, 0, "");
     }
     return;
 }

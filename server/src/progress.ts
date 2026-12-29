@@ -1,7 +1,5 @@
-import { Connection } from "vscode-languageserver/node";
+import { Connection, WorkDoneProgress, WorkDoneProgressBegin, WorkDoneProgressEnd } from "vscode-languageserver/node";
 import { NavigatorSettings } from "./types";
-
-import { WorkDoneProgressBegin, WorkDoneProgressEnd, WorkDoneProgressReport, WorkDoneProgress } from "vscode-languageserver-protocol";
 
 import { nanoid } from "nanoid/non-secure";
 

@@ -41,6 +41,21 @@ You can also add additional include paths that will be added to the perl search 
 You can use $workspaceFolder in includePaths which will be replaced by the full folder path. If you have a multi-root workspace, each folder will be added to the path. 
 
 
+### Sandboxing with Bubblewrap
+Syntax checking uses `perl -c`, which executes any `BEGIN` blocks and `use` statements in your code and its dependencies.
+On Linux, you can set `perlnavigator.bubblewrapEnabled` to run this step inside a [bubblewrap](https://github.com/containers/bubblewrap) sandbox. `bwrap` must be installed and on your path.
+Inside the sandbox there is no network access and the filesystem is read-only. `/tmp` is replaced by an empty, temporary directory. `/run` and common locations for network shares and removable drives (`/drives`, `/smb`, `/nfs`, `/net`, `/misc`, `/mnt`, `/media`) are hidden in the same way.
+Your workspace folders, the folder of the open file, include paths, `PERL5LIB`, and a custom `perlPath` remain visible (read-only) if they are located in one of these directories.
+If `bwrap` is missing or fails, the syntax check is skipped and an error is shown, rather than running without protection.
+
+Some limitations to be aware of:
+* Code in the sandbox can still read your files, and can connect to unix sockets located outside of `/tmp` and `/run` (e.g. in your home directory).
+* Modules in a hidden directory are not found if they are only added by `use lib`. Add them to `perlnavigator.includePaths` instead.
+* Network shares that are automounted elsewhere could be writable if the mount is first triggered from inside the sandbox.
+* Modules that write to disk or use the network during compilation will fail to compile.
+* Only the syntax check and the search for installed modules are sandboxed. Perl::Critic, Perl::Tidy, and perlimports are not. Of these, perlimports (disabled by default) may load the modules you import.
+
+
 ### Perl Critic Customization 
 You should specify a Perl::Critic profile via `perlnavigator.perlcriticProfile`.
 You can use `$workspaceFolder` as a place holder here.

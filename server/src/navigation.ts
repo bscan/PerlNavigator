@@ -6,6 +6,7 @@ import { realpathSync, existsSync, realpath, promises } from "fs";
 import { getIncPaths, async_execFile, getSymbol, lookupSymbol, nLog, isFile } from "./utils";
 import { dirname, join } from "path";
 import { getPerlAssetsPath } from "./assets";
+import { sandboxCommand } from "./bubblewrap";
 import { refineElement } from "./refinement";
 
 export async function getDefinition(params: DefinitionParams, perlDoc: PerlDocument, txtDoc: TextDocument, modMap: Map<string, string>): Promise<Location[] | undefined> {
@@ -138,7 +139,9 @@ export async function getAvailableMods(workspaceFolders: WorkspaceFolder[] | nul
     let output: string;
     try {
         // This can be slow, especially if reading modules over a network or on windows.
-        const out = await async_execFile(settings.perlPath, perlParams, { timeout: 90000, maxBuffer: 20 * 1024 * 1024 });
+        // Sandboxed because the include paths allow a workspace to override the core modules that ModHunter loads.
+        const { command, args } = await sandboxCommand(settings.perlPath, perlParams, [await getPerlAssetsPath()], workspaceFolders, settings);
+        const out = await async_execFile(command, args, { timeout: 90000, maxBuffer: 20 * 1024 * 1024 });
         output = out.stdout;
         nLog("Success running mod hunter", settings);
     } catch (error: any) {

@@ -139,10 +139,16 @@ function getMatches(perlDoc: PerlDocument, symbol: string, replace: Range, strip
 
     // const lcQualifiedSymbol = qualifiedSymbol.toLowerCase(); Case insensitive matches are hard since we restore what you originally matched on
 
+    // Typing $foo should also offer element access to @foo and %foo as $foo[ and $foo{
+    // A bare $ is not a name yet, so don't offer every array and hash for it.
+    const scalarSymbol = /^\$(\w+)$/.exec(symbol);
+
     perlDoc.elems.forEach((elements: PerlElem[], elemName: string) => {
         if (/^[\$\@\%].$/.test(elemName)) return; // Remove single character magic perl variables. Mostly clutter the list
 
         let element = perlDoc.canonicalElems.get(elemName) || elements[0]; // Get the canonical (typed) element, otherwise just grab the first one.
+
+        if (scalarSymbol) matches = matches.concat(getElementMatches(elemName, scalarSymbol[1], element, replace, perlDoc));
 
         // All plain and inherited subroutines should match with $self. We're excluding PerlSymbolKind.ImportedSub here because imports clutter the list, despite perl allowing them called on $self->
         if (bSelf && [PerlSymbolKind.LocalSub, PerlSymbolKind.Inherited, PerlSymbolKind.LocalMethod, PerlSymbolKind.Field].includes(element.type))
@@ -190,6 +196,24 @@ function getMatches(perlDoc: PerlDocument, symbol: string, replace: Range, strip
     });
 
     return matches;
+}
+
+// For $foo, offer @foo as $foo[ and %foo as $foo{ (the opening bracket is included so the element access can be finished).
+function getElementMatches(elemName: string, typedName: string, element: PerlElem, replace: Range, perlDoc: PerlDocument): CompletionItem[] {
+    const container = /^([@%])(\w+)$/.exec(elemName);
+    if (!container || !container[2].startsWith(typedName)) return [];
+
+    const open = container[1] == "@" ? "[" : "{";
+    const label = `$${container[2]}${open}`;
+    const newElem: completionElem = { perlElem: element, docUri: perlDoc.uri };
+
+    return [{
+        label: label,
+        textEdit: { newText: label, range: replace },
+        kind: CompletionItemKind.Variable,
+        sortText: getSortText(label),
+        data: newElem,
+    }];
 }
 
 // TODO: preprocess all "allowed" matches so we don't waste time iterating over them for every autocomplete.

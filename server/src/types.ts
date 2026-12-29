@@ -21,6 +21,7 @@ export interface NavigatorSettings {
     perltidyEnabled: boolean;
     perltidyProfile: string;
     perlCompileEnabled: boolean;
+    bubblewrapEnabled: boolean;
     perlEnv: undefined | { [key: string]: string };
     perlEnvAdd: boolean;
     severity5: string;

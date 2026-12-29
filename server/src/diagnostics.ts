@@ -5,6 +5,7 @@ import Uri from "vscode-uri";
 import { getIncPaths, getPerlimportsProfile, async_execFile, nLog } from "./utils";
 import { buildNav } from "./parseTags";
 import { getPerlAssetsPath } from "./assets";
+import { sandboxCommand, getSandboxError } from "./bubblewrap";
 import { parseDocument } from "./parser";
 import { defined_on_metacpan } from "./perlcritic";
 
@@ -47,7 +48,9 @@ export async function perlcompile(textDocument: TextDocument, workspaceFolders: 
                 options.env = perlEnv;
             }
         }
-        const perlProcess = async_execFile(settings.perlPath, perlParams, options);
+        const requiredPaths = [await getPerlAssetsPath(), dirname(filePath)];
+        const { command, args } = await sandboxCommand(settings.perlPath, perlParams, requiredPaths, workspaceFolders, settings);
+        const perlProcess = async_execFile(command, args, options);
         perlProcess?.child?.stdin?.on("error", (error: any) => {
             nLog("Perl Compilation Error Caught: ", settings);
             nLog(error, settings);
@@ -60,6 +63,17 @@ export async function perlcompile(textDocument: TextDocument, workspaceFolders: 
         stdout = out.stdout.toString();
         severity = DiagnosticSeverity.Warning;
     } catch (error: any) {
+        const sandboxError = getSandboxError(error, settings);
+        if (sandboxError) {
+            nLog("Bubblewrap failed: " + sandboxError, settings);
+            const diag: Diagnostic = {
+                severity: DiagnosticSeverity.Error,
+                range: { start: { line: 0, character: 0 }, end: { line: 0, character: 500 } },
+                message: "Syntax check did not run, bubblewrap failed: " + sandboxError,
+                source: "perlnavigator",
+            };
+            return { diags: [diag], perlDoc: await parsingPromise };
+        }
         // TODO: Check if we overflowed the buffer.
         if ("stderr" in error && "stdout" in error) {
             output = error.stderr.toString();

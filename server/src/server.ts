@@ -139,6 +139,7 @@ const defaultSettings: NavigatorSettings = {
     perlimportsTidyEnabled: false,
     perltidyEnabled: true,
     perlCompileEnabled: true,
+    bubblewrapEnabled: false,
     perlEnv: undefined,
     perlEnvAdd: true,
     severity5: "warning",

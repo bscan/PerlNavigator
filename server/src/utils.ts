@@ -1,4 +1,4 @@
-import { WorkspaceFolder } from "vscode-languageserver-protocol";
+import { WorkspaceFolder } from "vscode-languageserver/node";
 import Uri from "vscode-uri";
 import { execFile } from "child_process";
 import { promisify } from "util";

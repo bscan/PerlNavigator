@@ -4,6 +4,7 @@ import {
     createConnection,
     TextDocuments,
     Diagnostic,
+    PublishDiagnosticsParams,
     ProposedFeatures,
     InitializeParams,
     DidChangeConfigurationNotification,
@@ -19,7 +20,6 @@ import {
 import { basename } from "path";
 import { homedir } from "os";
 import { TextDocument } from "vscode-languageserver-textdocument";
-import { PublishDiagnosticsParams } from "vscode-languageserver-protocol";
 
 import Uri from "vscode-uri";
 import { perlcompile, perlcritic, perlimports } from "./diagnostics";

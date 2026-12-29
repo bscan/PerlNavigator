@@ -1,6 +1,5 @@
-import { Diagnostic, DiagnosticSeverity } from "vscode-languageserver/node";
+import { Diagnostic, DiagnosticSeverity, WorkspaceFolder } from "vscode-languageserver/node";
 import { ParseType, NavigatorSettings, CompilationResults, PerlDocument } from "./types";
-import { WorkspaceFolder } from "vscode-languageserver-protocol";
 import { dirname, join } from "path";
 import Uri from "vscode-uri";
 import { getIncPaths, getPerlimportsProfile, async_execFile, nLog } from "./utils";

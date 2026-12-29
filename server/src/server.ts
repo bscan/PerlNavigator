@@ -38,11 +38,13 @@ import { getPerlAssetsPath } from "./assets";
 
 var LRU = require("lru-cache");
 
-import { VERSION, NAME } from "./perlnavigator";
+const NAME = "perlnavigator";
+// Resolves to server/package.json from both out/ (tsc) and dist/ (webpack inlines it)
+const VERSION: string = require("../package.json").version;
 
-if (process.argv.includes ("--version")) {
-  console.log(NAME + " " + VERSION);
-  process.exit(0);
+if (process.argv.includes("--version")) {
+    console.log(`${NAME} ${VERSION}`);
+    process.exit(0);
 }
 
 // It the editor doesn't request node-ipc, use stdio instead. Make sure this runs before createConnection
@@ -93,7 +95,7 @@ connection.onInitialize(async (params: InitializeParams) => {
         serverInfo: {
             name: NAME,
             version: VERSION,
-        }
+        },
     };
     if (hasWorkspaceFolderCapability) {
         result.capabilities.workspace = {
